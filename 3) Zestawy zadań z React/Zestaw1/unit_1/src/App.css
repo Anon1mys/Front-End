@@ -1,0 +1,7 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* h1 NIE jest stylowany tutaj – używany jest inline style z obiektu w App.js */
+

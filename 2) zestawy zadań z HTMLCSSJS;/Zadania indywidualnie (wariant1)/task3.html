@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadanie 3 - Diagram kołowy</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            padding: 50px;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .pie-chart {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            border-radius: 50%;
+            background: conic-gradient(
+                #90EE90 0deg 270deg,
+                #E0FFE0 270deg 360deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pie-chart::before {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background-color: #F0FFF0;
+            z-index: 1;
+        }
+        
+        .pie-chart::after {
+            content: '75%';
+            position: absolute;
+            font-size: 48px;
+            font-weight: normal;
+            color: black;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="pie-chart"></div>
+</body>
+</html>

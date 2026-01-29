@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadanie 2 - Blok z wycięciami w rogach</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 50px;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .block {
+            width: 400px;
+            height: 200px;
+            background-color: #4CAF50;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .corner-cutout {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .corner-cutout.top-left {
+            top: 0;
+            left: 0;
+        }
+        
+        .corner-cutout.top-right {
+            top: 0;
+            right: 0;
+        }
+        
+        .corner-cutout.bottom-left {
+            bottom: 0;
+            left: 0;
+        }
+        
+        .corner-cutout.bottom-right {
+            bottom: 0;
+            right: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="block">
+        <span class="corner-cutout top-left"></span>
+        <span class="corner-cutout top-right"></span>
+        <span class="corner-cutout bottom-left"></span>
+        <span class="corner-cutout bottom-right"></span>
+        Content
+    </div>
+</body>
+</html>

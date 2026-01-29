@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interfejs API pogody</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <h1 class="app__title">Pogoda</h1>
+        <p class="app__subtitle">
+          Sprawdź aktualną pogodę i prognozę dla wybranego miasta.
+        </p>
+      </header>
+
+      <section class="controls">
+        <form id="search-form" class="controls__search">
+          <input
+            id="city-input"
+            type="text"
+            placeholder="Wpisz miasto, np. Warszawa"
+            autocomplete="off"
+          />
+          <button type="submit">Szukaj</button>
+        </form>
+
+        <button id="geo-btn" class="controls__geo">
+          Użyj mojej lokalizacji
+        </button>
+      </section>
+
+      <main class="layout">
+        <section class="current" aria-live="polite">
+          <h2>Aktualna pogoda</h2>
+          <div id="current-content" class="card card--empty">
+            <p>Wpisz miasto powyżej, aby zobaczyć pogodę.</p>
+          </div>
+        </section>
+
+        <section class="forecast">
+          <h2>Prognoza na kilka dni</h2>
+          <div id="forecast-list" class="forecast__list"></div>
+        </section>
+      </main>
+
+      <section class="chart-section">
+        <h2>Wykres temperatury</h2>
+        <canvas id="temp-chart" height="120"></canvas>
+      </section>
+
+      <section id="message" class="message" aria-live="polite"></section>
+
+      <footer class="app__footer">
+        <p>
+          Dane pogodowe z
+          <a href="https://openweathermap.org/api" target="_blank" rel="noreferrer"
+            >OpenWeatherMap</a
+          >.
+        </p>
+        <p class="app__note">
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
+

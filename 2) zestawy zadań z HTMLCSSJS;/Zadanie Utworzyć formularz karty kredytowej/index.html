@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formularz karty kredytowej</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <div class="card-layout">
+        <!-- Podgląd karty -->
+        <section class="card-preview">
+          <div class="card">
+            <div class="card-top-row">
+              <div class="card-chip"></div>
+              <div class="card-brand" id="card-brand">VISA</div>
+            </div>
+
+            <div class="card-number" id="card-number-display">
+              #### #### #### ####
+            </div>
+
+            <div class="card-bottom-row">
+              <div class="card-holder">
+                <span class="label">Card Holder</span>
+                <span class="value" id="card-holder-display">AD SOYAD</span>
+              </div>
+              <div class="card-expiry">
+                <span class="label">Expires</span>
+                <span class="value" id="card-expiry-display">MM/YY</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Formularz -->
+        <section class="card-form-wrapper">
+          <form id="card-form" novalidate>
+            <div class="form-group">
+              <label for="card-number">Card Number</label>
+              <input
+                type="text"
+                id="card-number"
+                inputmode="numeric"
+                autocomplete="cc-number"
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+                required
+              />
+              <small class="error" id="card-number-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="card-name">Card Name</label>
+              <input
+                type="text"
+                id="card-name"
+                autocomplete="cc-name"
+                placeholder="Imię i nazwisko posiadacza"
+                required
+              />
+              <small class="error" id="card-name-error"></small>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="exp-month">Expiration Date</label>
+                <div class="form-row form-row--compact">
+                  <select id="exp-month" required>
+                    <option value="">Month</option>
+                  </select>
+                  <select id="exp-year" required>
+                    <option value="">Year</option>
+                  </select>
+                </div>
+                <small class="error" id="exp-error"></small>
+              </div>
+
+              <div class="form-group form-group--small">
+                <label for="cvv">CVV</label>
+                <input
+                  type="password"
+                  id="cvv"
+                  inputmode="numeric"
+                  maxlength="4"
+                  placeholder="123"
+                  required
+                />
+                <small class="error" id="cvv-error"></small>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit</button>
+            <div class="form-message" id="form-message"></div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+

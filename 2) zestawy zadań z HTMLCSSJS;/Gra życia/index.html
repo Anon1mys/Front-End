@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gra życia (Conway's Game of Life)</title>
+  <style>
+    :root {
+      --cols: 50;
+      --rows: 50;
+      --cell-size: 12px;
+      --gap-size: 1px;
+      --bg-color: #1e1e1e;
+      --dead-color: #222;
+      --alive-color: #25c9ff;
+      --grid-border: #555;
+      --panel-bg: #f5f5f5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #fefefe, #d1d1d1);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #222;
+    }
+
+    .app {
+      background: white;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border-radius: 10px;
+      padding: 18px 20px 20px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .app-title {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--panel-bg);
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button {
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: 1px solid #999;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.15s ease, transform 0.05s ease,
+        box-shadow 0.1s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    button:hover {
+      background: #e6f4ff;
+    }
+
+    button:active {
+      transform: translateY(1px);
+      box-shadow: 0 0 0 rgba(0, 0, 0, 0.15);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+      background: #f2f2f2;
+    }
+
+    .slider-label {
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      accent-color: #25c9ff;
+    }
+
+    .info {
+      margin-left: auto;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .grid-wrapper {
+      margin-top: 8px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--grid-border);
+      background: var(--bg-color);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), var(--cell-size));
+      grid-template-rows: repeat(var(--rows), var(--cell-size));
+      gap: var(--gap-size);
+      padding: var(--gap-size);
+      cursor: crosshair;
+      user-select: none;
+    }
+
+    .cell {
+      width: var(--cell-size);
+      height: var(--cell-size);
+      background: var(--dead-color);
+      border-radius: 1px;
+      transition: background 0.09s linear;
+    }
+
+    .cell.alive {
+      background: var(--alive-color);
+    }
+
+    .hint {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        margin: 10px;
+      }
+      .controls {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .info {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="app-title">Gra życia – Conway (B3/S23)</div>
+
+    <div class="controls">
+      <div class="controls-group">
+        <button id="startBtn">Start</button>
+        <button id="stopBtn" disabled>Stop</button>
+        <button id="stepBtn">Krok</button>
+        <button id="resetBtn">Reset</button>
+        <button id="randomBtn">Losuj</button>
+      </div>
+
+      <div class="controls-group">
+        <span class="slider-label">
+          Szybkość:
+          <span id="fpsLabel">10</span>
+          FPS
+        </span>
+        <input
+          id="speedSlider"
+          type="range"
+          min="1"
+          max="20"
+          value="10"
+          step="1"
+        />
+      </div>
+
+      <div class="info">
+        Generacja:
+        <span id="generation">0</span>
+      </div>
+    </div>
+
+    <div class="grid-wrapper">
+      <div id="grid" class="grid"></div>
+    </div>
+
+    <div class="hint">
+      LPM – rysuj / przełącz, PPM – kasuj, przeciągaj z wciśniętym przyciskiem,
+      aby malować. Krawędzie zawijają się (torus).
+    </div>
+  </div>
+
+  <script>
+    const COLS = 50;
+    const ROWS = 50;
+    const RANDOM_FILL_PROBABILITY = 0.3;
+
+    let grid = createEmptyGrid();
+    let buffer = createEmptyGrid();
+    let isRunning = false;
+    let timerId = null;
+    let generation = 0;
+
+    let isMouseDown = false;
+    let drawMode = null;
+
+    const gridElement = document.getElementById("grid");
+    const startBtn = document.getElementById("startBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const stepBtn = document.getElementById("stepBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const randomBtn = document.getElementById("randomBtn");
+    const speedSlider = document.getElementById("speedSlider");
+    const fpsLabel = document.getElementById("fpsLabel");
+    const generationSpan = document.getElementById("generation");
+
+    createGridCells();
+    attachControlHandlers();
+    updateGenerationLabel();
+
+    function createEmptyGrid() {
+      const arr = new Array(ROWS);
+      for (let y = 0; y < ROWS; y++) {
+        arr[y] = new Array(COLS).fill(false);
+      }
+      return arr;
+    }
+
+    function createGridCells() {
+      const fragment = document.createDocumentFragment();
+      for (let y = 0; y < ROWS; y++) {
+        for (let x = 0; x < COLS; x++) {
+          const cell = document.createElement("div");
+          cell.className = "cell";
+          cell.dataset.x = String(x);
+          cell.dataset.y = String(y);
+          cell.addEventListener("mousedown", handleCellMouseDown);
+          cell.addEventListener("mouseenter", handleCellMouseEnter);
+          fragment.appendChild(cell);
+        }
+      }
+      gridElement.appendChild(fragment);
+
+      gridElement.addEventListener("mouseup", handleMouseUpOrLeave);
+      gridElement.addEventListener("mouseleave", handleMouseUpOrLeave);
+      gridElement.addEventListener("contextmenu", (e) => e.preventDefault());
+      document.addEventListener("mouseup", handleMouseUpOrLeave);
+    }
+
+    function attachControlHandlers() {
+      startBtn.addEventListener("click", startSimulation);
+      stopBtn.addEventListener("click", stopSimulation);
+      stepBtn.addEventListener("click", stepOnce);
+      resetBtn.addEventListener("click", resetGrid);
+      randomBtn.addEventListener("click", randomizeGrid);
+
+      speedSlider.addEventListener("input", () => {
+        fpsLabel.textContent = speedSlider.value;
+        if (isRunning) {
+          restartInterval();
+        }
+      });
+    }
+
+    function handleCellMouseDown(event) {
+      event.preventDefault();
+      const button = event.button;
+      const x = Number(this.dataset.x);
+      const y = Number(this.dataset.y);
+
+      isMouseDown = true;
+      drawMode = button === 2 ? "erase" : "draw";
+
+      if (drawMode === "draw") {
+        setCellState(x, y, true);
+      } else if (drawMode === "erase") {
+        setCellState(x, y, false);
+      }
+    }
+
+    function handleCellMouseEnter() {
+      if (!isMouseDown || !drawMode) return;
+
+      const x = Number(this.dataset.x);
+      const y = Number(this.dataset.y);
+
+      if (drawMode === "draw") {
+        setCellState(x, y, true);
+      } else if (drawMode === "erase") {
+        setCellState(x, y, false);
+      }
+    }
+
+    function handleMouseUpOrLeave() {
+      isMouseDown = false;
+      drawMode = null;
+    }
+
+    function setCellState(x, y, isAlive) {
+      grid[y][x] = isAlive;
+      const index = y * COLS + x;
+      const cellElement = gridElement.children[index];
+      if (!cellElement) return;
+      if (isAlive) {
+        cellElement.classList.add("alive");
+      } else {
+        cellElement.classList.remove("alive");
+      }
+    }
+
+    function renderWholeGrid() {
+      for (let y = 0; y < ROWS; y++) {
+        for (let x = 0; x < COLS; x++) {
+          const index = y * COLS + x;
+          const cellElement = gridElement.children[index];
+          if (grid[y][x]) {
+            cellElement.classList.add("alive");
+          } else {
+            cellElement.classList.remove("alive");
+          }
+        }
+      }
+    }
+
+    function getIntervalFromSlider() {
+      const fps = Number(speedSlider.value) || 10;
+      return 1000 / fps;
+    }
+
+    function startSimulation() {
+      if (isRunning) return;
+      isRunning = true;
+      startBtn.disabled = true;
+      stopBtn.disabled = false;
+      stepBtn.disabled = true;
+      randomBtn.disabled = true;
+      resetBtn.disabled = true;
+
+      const interval = getIntervalFromSlider();
+      timerId = setInterval(stepOnce, interval);
+    }
+
+    function restartInterval() {
+      if (!isRunning) return;
+      clearInterval(timerId);
+      timerId = setInterval(stepOnce, getIntervalFromSlider());
+    }
+
+    function stopSimulation() {
+      if (!isRunning) return;
+      isRunning = false;
+      clearInterval(timerId);
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+      stepBtn.disabled = false;
+      randomBtn.disabled = false;
+      resetBtn.disabled = false;
+    }
+
+    function stepOnce() {
+      computeNextGeneration();
+      renderWholeGrid();
+      generation++;
+      updateGenerationLabel();
+    }
+
+    function updateGenerationLabel() {
+      generationSpan.textContent = String(generation);
+    }
+
+    function resetGrid() {
+      stopSimulation();
+      grid = createEmptyGrid();
+      buffer = createEmptyGrid();
+      generation = 0;
+      renderWholeGrid();
+      updateGenerationLabel();
+    }
+
+    function randomizeGrid() {
+      stopSimulation();
+      generation = 0;
+      updateGenerationLabel();
+      for (let y = 0; y < ROWS; y++) {
+        for (let x = 0; x < COLS; x++) {
+          const alive = Math.random() < RANDOM_FILL_PROBABILITY;
+          grid[y][x] = alive;
+        }
+      }
+      renderWholeGrid();
+    }
+
+    function computeNextGeneration() {
+      for (let y = 0; y < ROWS; y++) {
+        for (let x = 0; x < COLS; x++) {
+          const aliveNeighbors = countAliveNeighbors(x, y);
+          const currentlyAlive = grid[y][x];
+
+          let willBeAlive = false;
+          if (currentlyAlive) {
+            willBeAlive = aliveNeighbors === 2 || aliveNeighbors === 3;
+          } else {
+            willBeAlive = aliveNeighbors === 3;
+          }
+          buffer[y][x] = willBeAlive;
+        }
+      }
+
+      const temp = grid;
+      grid = buffer;
+      buffer = temp;
+    }
+
+    function countAliveNeighbors(x, y) {
+      let count = 0;
+
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          if (dx === 0 && dy === 0) continue;
+
+          const nx = (x + dx + COLS) % COLS;
+          const ny = (y + dy + ROWS) % ROWS;
+
+          if (grid[ny][nx]) count++;
+        }
+      }
+
+      return count;
+    }
+  </script>
+</body>
+</html>

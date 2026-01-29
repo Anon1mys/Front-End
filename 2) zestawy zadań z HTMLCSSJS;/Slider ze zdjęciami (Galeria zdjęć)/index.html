@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slider ze zdjęciami – Galeria</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f4f4;
+      color: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .slider {
+      position: relative;
+      width: 90%;
+      max-width: 900px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      width: 100%;
+    }
+
+    .item {
+      min-width: 100%;
+      position: relative;
+      color: #fff;
+    }
+
+    .item img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.75);
+    }
+
+    .item-content {
+      position: absolute;
+      top: 15%;
+      left: 8%;
+      max-width: 40%;
+    }
+
+    .item-title {
+      font-size: 2rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-subtitle {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      color: #e0e0e0;
+    }
+
+    .item-button {
+      display: inline-block;
+      padding: 0.7rem 1.8rem;
+      background: #c69b2d;
+      color: #fff;
+      border: none;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.1s ease;
+    }
+
+    .item-button:hover {
+      background: #e0b646;
+      transform: translateY(-1px);
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2.5rem;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.4);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 50%;
+      transition: background 0.25s ease, transform 0.1s ease;
+      z-index: 2;
+    }
+
+    .arrow:hover {
+      background: rgba(0, 0, 0, 0.7);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .previous {
+      left: 12px;
+    }
+
+    .next {
+      right: 12px;
+    }
+
+    /* mobile arrows – below slider */
+    .mobile-arrows {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1rem 1rem;
+      color: #fff;
+      background: #000;
+    }
+
+    .mobile-arrow {
+      font-size: 1.8rem;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.25s ease;
+    }
+
+    .mobile-arrow:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .mobile-indicator {
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .item img {
+        height: 360px;
+      }
+
+      .item-content {
+        top: auto;
+        bottom: 12%;
+        left: 8%;
+        max-width: 80%;
+      }
+
+      .item-title {
+        font-size: 1.6rem;
+      }
+
+      .item-subtitle {
+        font-size: 0.9rem;
+      }
+
+      .arrow {
+        display: none;
+      }
+
+      .mobile-arrows {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="slider" id="slider">
+    <div class="slider-track" id="sliderTrack">
+      <!-- Slide 1 -->
+      <div class="item">
+        <img src="https://images.pexels.com/photos/145939/pexels-photo-145939.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Tygrysie młode" />
+        <div class="item-content">
+          <h2 class="item-title">Wild Adventure</h2>
+          <p class="item-subtitle">
+            Discover our latest collection inspired by the wild. Perfect for those
+            who love nature, freedom and a bit of adrenaline.
+          </p>
+          <button class="item-button" onclick="handleOrder(0)">order now</button>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="item">
+        <img src="https://images.pexels.com/photos/462353/pexels-photo-462353.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Góry o zachodzie słońca" />
+        <div class="item-content">
+          <h2 class="item-title">Mountain Escape</h2>
+          <p class="item-subtitle">
+            Plan your perfect weekend getaway in the mountains. Enjoy fresh air,
+            cozy views and unforgettable sunsets above the clouds.
+          </p>
+          <button class="item-button" onclick="handleOrder(1)">book trip</button>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="item">
+        <img src="https://images.pexels.com/photos/248797/pexels-photo-248797.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Miasto nocą" />
+        <div class="item-content">
+          <h2 class="item-title">City Lights</h2>
+          <p class="item-subtitle">
+            Feel the energy of the city at night. Ideal for urban photography,
+            nightlife lovers and modern travel stories.
+          </p>
+          <button class="item-button" onclick="handleOrder(2)">view details</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop arrows -->
+    <a class="arrow previous" onclick="previousSlide()" aria-label="Poprzedni slajd">&#10094;</a>
+    <a class="arrow next" onclick="nextSlide()" aria-label="Następny slajd">&#10095;</a>
+
+    <!-- Mobile arrows -->
+    <div class="mobile-arrows">
+      <span class="mobile-arrow previous_mobile" onclick="previousSlide()">&#10094;</span>
+      <span class="mobile-indicator" id="mobileIndicator">1 / 3</span>
+      <span class="mobile-arrow next_mobile" onclick="nextSlide()">&#10095;</span>
+    </div>
+  </div>
+
+  <script>
+    const track = document.getElementById("sliderTrack");
+    const items = document.querySelectorAll(".slider .item");
+    const mobileIndicator = document.getElementById("mobileIndicator");
+
+    let currentIndex = 0;
+    const totalSlides = items.length;
+
+    function updateSlider() {
+      const offset = -currentIndex * 100;
+      track.style.transform = `translateX(${offset}%)`;
+      if (mobileIndicator) {
+        mobileIndicator.textContent = `${currentIndex + 1} / ${totalSlides}`;
+      }
+    }
+
+    function previousSlide() {
+      currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      updateSlider();
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateSlider();
+    }
+
+    function handleOrder(index) {
+      alert("Button clicked on slide #" + (index + 1));
+    }
+
+    // opcjonalne: automatyczne przewijanie
+    // setInterval(nextSlide, 6000);
+  </script>
+</body>
+</html>
+

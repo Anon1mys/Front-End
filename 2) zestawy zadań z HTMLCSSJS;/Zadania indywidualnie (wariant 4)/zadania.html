@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Zadania indywidualne (wariant 4)</title>
+<style>
+body {
+    margin: 20px;
+    font-family: "Times New Roman", serif;
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 14px;
+}
+h1 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+h2 {
+    font-size: 16px;
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+table {
+    border-collapse: collapse;
+}
+.account-table {
+    border: 1px solid #666666;
+    width: 650px;
+}
+.account-table td,
+.account-table th {
+    border: 1px solid #666666;
+    padding: 4px 6px;
+    vertical-align: middle;
+}
+.account-label {
+    background-color: #dde3f0;
+    width: 120px;
+}
+.account-header {
+    background-color: #dde3f0;
+}
+.account-link {
+    color: #0000ff;
+    text-decoration: underline;
+}
+.photo-cell {
+    width: 150px;
+    height: 180px;
+    background-color: #dde3f0;
+    background-image: url("image.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+}
+.operations-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.operations-table th,
+.operations-table td {
+    border: 1px solid #666666;
+    padding: 3px 4px;
+    font-size: 12px;
+}
+.operations-table th {
+    background-color: #dde3f0;
+}
+.progress-outer {
+    width: 100%;
+    height: 20px;
+    border: 1px solid #555555;
+    background-color: #3a3a3a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.progress-inner {
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(to bottom, #7ec7ff, #1f6ab3);
+    box-shadow: 4px 0 4px rgba(0, 0, 0, 0.5);
+    border-radius: 0;
+}
+.pager {
+    margin-top: 10px;
+}
+.pager-item {
+    display: inline-block;
+    padding: 3px 6px;
+    margin-right: 2px;
+    border: 1px solid #999999;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+    font-size: 12px;
+}
+.pager-item-active {
+    background-color: #666666;
+    color: #ffffff;
+}
+</style>
+</head>
+<body>
+<h1>Zadania indywidualne (wariant 4)</h1>
+<h2>1. Tabela</h2>
+<table class="account-table">
+    <tr>
+        <td class="account-label">Name</td>
+        <td colspan="2"><a href="#" class="account-link">John Smith</a></td>
+    </tr>
+    <tr>
+        <td rowspan="3" class="photo-cell"></td>
+        <td colspan="2">350 Fifth Avenue, 34th floor. New York</td>
+    </tr>
+    <tr>
+        <td class="account-label">Account</td>
+        <td colspan="2">
+            <table class="operations-table">
+                <tr>
+                    <th>Deposit</th>
+                    <th>AccountNo.</th>
+                    <td>1234567890</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td class="account-label">Latest operations</td>
+        <td colspan="2">
+            <table class="operations-table">
+                <tr>
+                    <th>Date</th>
+                    <th>Operation</th>
+                    <th>Amount</th>
+                    <th>Balance</th>
+                </tr>
+                <tr>
+                    <td>10.12.2013</td>
+                    <td>Debit</td>
+                    <td>1000</td>
+                    <td>18000</td>
+                </tr>
+                <tr>
+                    <td>11.12.2013</td>
+                    <td>Debit</td>
+                    <td>1000</td>
+                    <td>17000</td>
+                </tr>
+                <tr>
+                    <td>02.03.2014</td>
+                    <td>Debit</td>
+                    <td>1000</td>
+                    <td>16000</td>
+                </tr>
+                <tr>
+                    <td>04.04.2014</td>
+                    <td>Credit</td>
+                    <td>500</td>
+                    <td>16500</td>
+                </tr>
+                <tr>
+                    <td>05.06.2014</td>
+                    <td>Credit</td>
+                    <td>1200</td>
+                    <td>17700</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+<h2>2. Pasek postępu</h2>
+<div class="progress-outer">
+    <div class="progress-inner"></div>
+</div>
+<h2>3. Numeracja</h2>
+<div class="pager">
+    <span class="pager-item pager-item-active">1</span>
+    <span class="pager-item">2</span>
+    <span class="pager-item">3</span>
+    <span class="pager-item">4</span>
+    <span class="pager-item">5</span>
+    <span class="pager-item">6</span>
+</div>
+</body>
+</html>

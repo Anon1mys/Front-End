@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadania indywidualne (wariant 2)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .task {
+            margin-bottom: 40px;
+        }
+
+        .search-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .search-input {
+            width: 260px;
+            padding: 4px 8px;
+            font-size: 13px;
+            border: 1px solid #b7b7b7;
+            border-radius: 2px;
+            outline: none;
+            color: red;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+        }
+
+        .search-input::placeholder {
+            color: #808080;
+        }
+
+        .search-input:hover::placeholder,
+        .search-input:focus::placeholder {
+            color: transparent;
+        }
+
+        .search-button {
+            padding: 4px 16px;
+            font-size: 13px;
+            border: 1px solid #b7b7b7;
+            border-radius: 10px;
+            background: linear-gradient(#ffffff, #d9d9d9);
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        .weather-container {
+            display: flex;
+            width: 360px;
+            border: 1px solid #cccccc;
+            background-color: #ffffff;
+            gap: 2px;
+        }
+
+        .weather-day {
+            flex: 1;
+            text-align: center;
+            cursor: pointer;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .weather-day:hover {
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .weather-date {
+            background-color: #00a7de;
+            color: #ffffff;
+            padding: 6px 0;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .weather-icon {
+            padding: 10px 0;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .weather-temp {
+            padding-bottom: 10px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .weather-svg {
+            width: 60px;
+            height: 60px;
+        }
+
+        .shadow-block {
+            position: relative;
+            width: 360px;
+            height: 220px;
+            margin-top: 20px;
+        }
+
+        .shadow-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 2px;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+        }
+
+        .shadow-layer.layer-1 {
+            top: 16px;
+            left: 16px;
+            background-color: #9fd7b7;
+        }
+
+        .shadow-layer.layer-2 {
+            top: 8px;
+            left: 8px;
+            background-color: #74c490;
+        }
+
+        .shadow-layer.layer-3 {
+            top: 0;
+            left: 0;
+            background-color: #43a870;
+        }
+    </style>
+</head>
+<body>
+    <div class="task">
+        <div class="search-container">
+            <input
+                type="search"
+                class="search-input"
+                placeholder="Enter the fields to search"
+            >
+            <button class="search-button">Search</button>
+        </div>
+    </div>
+
+    <div class="task">
+        <div class="weather-container">
+            <div class="weather-day">
+                <div class="weather-date">31.08</div>
+                <div class="weather-icon">
+                    <svg class="weather-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="40" cy="18" r="10" fill="#ffd200"/>
+                        <ellipse cx="26" cy="38" rx="16" ry="9" fill="#d0d0d0"/>
+                        <ellipse cx="18" cy="34" rx="9" ry="7" fill="#e0e0e0"/>
+                        <ellipse cx="34" cy="34" rx="11" ry="8" fill="#e8e8e8"/>
+                    </svg>
+                </div>
+                <div class="weather-temp">+20°</div>
+            </div>
+
+            <div class="weather-day">
+                <div class="weather-date">01.09</div>
+                <div class="weather-icon">
+                    <svg class="weather-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="32" cy="26" rx="18" ry="10" fill="#808080"/>
+                        <ellipse cx="22" cy="22" rx="10" ry="8" fill="#909090"/>
+                        <ellipse cx="42" cy="22" rx="12" ry="9" fill="#909090"/>
+                        <g fill="#4da6ff">
+                            <ellipse cx="22" cy="44" rx="2" ry="4"/>
+                            <ellipse cx="30" cy="50" rx="2" ry="4"/>
+                            <ellipse cx="38" cy="44" rx="2" ry="4"/>
+                            <ellipse cx="46" cy="50" rx="2" ry="4"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="weather-temp">-3°</div>
+            </div>
+
+            <div class="weather-day">
+                <div class="weather-date">02.09</div>
+                <div class="weather-icon">
+                    <svg class="weather-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="32" cy="24" rx="18" ry="10" fill="#9a9a9a"/>
+                        <ellipse cx="22" cy="20" rx="10" ry="8" fill="#aaaaaa"/>
+                        <ellipse cx="42" cy="20" rx="12" ry="9" fill="#bbbbbb"/>
+                        <g fill="#87ceeb">
+                            <circle cx="22" cy="44" r="3"/>
+                            <circle cx="32" cy="48" r="3"/>
+                            <circle cx="42" cy="44" r="3"/>
+                            <circle cx="27" cy="54" r="3"/>
+                            <circle cx="37" cy="54" r="3"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="weather-temp">-10°</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="task">
+        <div class="shadow-block">
+            <div class="shadow-layer layer-1"></div>
+            <div class="shadow-layer layer-2"></div>
+            <div class="shadow-layer layer-3"></div>
+        </div>
+    </div>
+</body>
+</html>
+

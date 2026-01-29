@@ -1,0 +1,74 @@
+.App {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+.App h1 {
+  margin-bottom: 24px;
+}
+
+section {
+  margin-bottom: 32px;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+section h2 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+.task2 {
+  padding: 12px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  cursor: default;
+  transition: background 0.2s;
+}
+
+.task2.active {
+  background: #b8e0ff;
+  outline: 2px solid #4a9eff;
+}
+
+.blok-7 {
+  margin-top: 12px;
+  padding: 24px;
+  border-radius: 8px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+}
+
+.out-5,
+.out-6,
+.out-8,
+.out-9 {
+  margin-top: 8px;
+  padding: 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  min-height: 1.5em;
+}
+
+input[type="text"],
+input[type="range"] {
+  margin-right: 8px;
+}
+
+button {
+  padding: 8px 16px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.i-10 {
+  margin-right: 8px;
+  padding: 6px 10px;
+}

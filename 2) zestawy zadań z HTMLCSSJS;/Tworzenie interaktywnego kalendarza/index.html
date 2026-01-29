@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Interaktywny kalendarz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1>Interaktywny kalendarz</h1>
+        <p class="subtitle">
+          Dodawaj, edytuj i usuwaj wydarzenia dla wybranych dat.
+        </p>
+      </header>
+
+      <main class="calendar-container">
+        <section class="calendar-panel">
+          <div class="calendar-header">
+            <button class="nav-btn" id="prevMonth" aria-label="Poprzedni miesiąc">
+              &#10094;
+            </button>
+            <div class="month-label" id="monthLabel">Styczeń 2026</div>
+            <button class="nav-btn" id="nextMonth" aria-label="Następny miesiąc">
+              &#10095;
+            </button>
+          </div>
+
+          <div class="calendar-grid">
+            <div class="weekdays-row">
+              <div class="weekday">Pn</div>
+              <div class="weekday">Wt</div>
+              <div class="weekday">Śr</div>
+              <div class="weekday">Cz</div>
+              <div class="weekday">Pt</div>
+              <div class="weekday weekend">So</div>
+              <div class="weekday weekend">Nd</div>
+            </div>
+
+            <div id="daysGrid" class="days-grid"></div>
+          </div>
+        </section>
+
+        <aside class="events-panel">
+          <h2 id="selectedDateLabel">Wybierz dzień w kalendarzu</h2>
+
+          <form id="eventForm" class="event-form">
+            <div class="form-row">
+              <label for="eventTitle">Tytuł wydarzenia</label>
+              <input
+                type="text"
+                id="eventTitle"
+                placeholder="Np. Spotkanie, urodziny..."
+                required
+              />
+            </div>
+            <div class="form-row">
+              <label for="eventDescription">Opis (opcjonalnie)</label>
+              <textarea
+                id="eventDescription"
+                rows="3"
+                placeholder="Krótki opis wydarzenia"
+              ></textarea>
+            </div>
+            <button type="submit" class="primary-btn" disabled id="addEventBtn">
+              Dodaj wydarzenie
+            </button>
+          </form>
+
+          <div class="events-list-wrapper">
+            <h3>Wydarzenia tego dnia</h3>
+            <ul id="eventsList" class="events-list">
+              <li class="empty-info">Brak wydarzeń dla tej daty.</li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="app-footer">
+        <span>HTML • CSS • JavaScript</span>
+        <span class="today-label" id="todayLabel"></span>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
